@@ -401,10 +401,10 @@ const num = s => {
    §3.3 en §3.4 volgen zodra de boekpagina's er zijn. */
 const CHAPTERS = [
   { id: "§2.4", name: "De economische wereldcrisis" },
-  { id: "§3.1", name: "Hitler aan de macht" },
-  { id: "§3.2", name: "De Tweede Wereldoorlog in Europa en Azië" },
-  { id: "§3.3", name: "Volgt nog", locked: true },
-  { id: "§3.4", name: "Volgt nog", locked: true }
+  { id: "§3.1", name: "Het nationaalsocialisme" },
+  { id: "§3.2", name: "De Tweede Wereldoorlog" },
+  { id: "§3.3", name: "De massamoord op de Joden", locked: true },
+  { id: "§3.4", name: "De bezetting van Nederland", locked: true }
 ];
 const OPEN_CHAPTERS = () => CHAPTERS.filter(c => !c.locked);
 const TEST_DATE = new Date(2027, 0, 13);
@@ -987,7 +987,7 @@ function showHome() {
     ${hardN ? "" : `<p class="help">Vind je iets moeilijk? Tik tijdens het oefenen op <b>😵 Lastig</b>. Dat onderwerp komt dan vaker terug en verschijnt hier.</p>`}
     <button class="btn full big ghost" id="cardsBtn">📖 Spiekbriefjes</button>
     <div class="chapters">${CHAPTERS.map(ch => {
-      if (ch.locked) return `<button class="chap" disabled><span class="chap-top"><b>${ch.id}</b></span><span class="chap-name">🔒 Komt eraan</span><small>Wordt toegevoegd zodra we de boekpagina's hebben</small></button>`;
+      if (ch.locked) return `<button class="chap" disabled><span class="chap-top"><b>${ch.id}</b></span><span class="chap-name">${ch.name}</span><small>🔒 Komt eraan</small></button>`;
       const p = chapterProgress(ch.id);
       return `<button class="chap" data-mode="${ch.id}">
         <span class="chap-top"><b>${ch.id}</b>${p.hard ? `<span class="chap-hard">😵 ${p.hard}</span>` : ""}</span>
