@@ -397,14 +397,14 @@ const num = s => {
 };
 
 /* ---------- Lesstof: toets geschiedenis in toetsweek 2 (13–20 januari 2027) ----------
-   Memo deel A: H2 §2.4 en H3 §3.1 t/m 3.4. Eigen vragen op basis van de dia's en de oefentoets van mevrouw Van den Akker.
-   §3.3 en §3.4 volgen zodra de boekpagina's er zijn. */
+   Memo deel A: H2 §2.4 en H3 §3.1 t/m 3.4. Eigen vragen op basis van de dia's, de oefentoets van mevrouw Van den Akker,
+   boek p.124–136 (§3.3–3.4) en de begrippen- en jaartallenlijsten uit de afsluitingen (p.104–105, p.152–153). */
 const CHAPTERS = [
   { id: "§2.4", name: "De economische wereldcrisis" },
   { id: "§3.1", name: "Het nationaalsocialisme" },
   { id: "§3.2", name: "De Tweede Wereldoorlog" },
-  { id: "§3.3", name: "De massamoord op de Joden", locked: true },
-  { id: "§3.4", name: "De bezetting van Nederland", locked: true }
+  { id: "§3.3", name: "De massamoord op de Joden" },
+  { id: "§3.4", name: "De bezetting van Nederland" }
 ];
 const OPEN_CHAPTERS = () => CHAPTERS.filter(c => !c.locked);
 const TEST_DATE = new Date(2027, 0, 13);
@@ -450,23 +450,38 @@ const EVENTS = [
   { ch: "§3.2", e: "Japan valt Pearl Harbor aan", y: 1941, s: 1941.9 },
   { ch: "§3.2", e: "Na Stalingrad drijven de Russen de Duitsers terug", y: 1943 },
   { ch: "§3.2", e: "D-day: de geallieerden landen in Normandië", y: 1944 },
-  { ch: "§3.2", e: "Atoombommen op Japan: einde van de oorlog", y: 1945 }
+  { ch: "§3.2", e: "Atoombommen op Japan: einde van de oorlog", y: 1945 },
+  { ch: "§2.4", e: "Roosevelt begint met de New Deal", y: 1933, s: 1933.25, noTl: true },
+  { ch: "§3.3", e: "Anne Frank wordt geboren in Duitsland", y: 1929, noYear: true },
+  { ch: "§3.3", e: "Boycot van Joodse winkels in Duitsland", y: 1933 },
+  { ch: "§3.3", e: "De Neurenberger rassenwetten", y: 1935 },
+  { ch: "§3.3", e: "De Rijkskristalnacht", y: 1938 },
+  { ch: "§3.3", e: "Grote groepen Joden worden vergast in vernietigingskampen", y: 1942 },
+  { ch: "§3.3", e: "Anne Frank wordt verraden en weggevoerd", y: 1944, noYear: true },
+  { ch: "§3.4", e: "Anton Mussert richt de NSB op", y: 1931 },
+  { ch: "§3.4", e: "Duitse inval, bombardement op Rotterdam en overgave van Nederland", y: 1940 },
+  { ch: "§3.4", e: "De Februaristaking in Amsterdam", y: 1941 },
+  { ch: "§3.4", e: "De deportatie van Joden uit Nederland begint", y: 1942 },
+  { ch: "§3.4", e: "Zuid-Nederland wordt bevrijd", y: 1944, s: 1944.7 },
+  { ch: "§3.4", e: "De Hongerwinter in West-Nederland", y: 1944, s: 1944.95, noYear: true },
+  { ch: "§3.4", e: "Heel Nederland is bevrijd (5 mei)", y: 1945, s: 1945.35 },
+  { ch: "§3.4", e: "Japan geeft op: Nederlands-Indië is bevrijd (15 augustus)", y: 1945, s: 1945.62 }
 ];
 const seq = ev => ev.s || ev.y;
 function yearQuestion(ch) {
-  const ev = pick(EVENTS.filter(e => e.ch === ch && !e.s));
+  const ev = pick(EVENTS.filter(e => e.ch === ch && !e.noYear));
   const dec = Math.floor(ev.y / 10) * 10;
   return calc(`In welk jaar was dit?<br><b>${ev.e}</b>`, ev.y, 0, "jaar",
     `Het was in de jaren ’${String(dec).slice(2)} (tussen ${dec} en ${dec + 9}).`, `${ev.e}: <b>${ev.y}</b>.`);
 }
 function timeline(chs, n = 4) {
-  const pool = EVENTS.filter(e => chs.includes(e.ch));
+  const pool = EVENTS.filter(e => chs.includes(e.ch) && !e.noTl);
   let picks;
   do { picks = shuffle(pool).slice(0, n); } while (new Set(picks.map(seq)).size < n);
   picks.sort((a, b) => seq(a) - seq(b));
   return order("Zet deze gebeurtenissen in de goede volgorde. Tik eerst op de vroegste.", picks.map(p => p.e),
     "Zoek eerst de vroegste en de laatste gebeurtenis. Denk aan de jaartallen die je kent.",
-    picks.map(p => `${p.y}: ${p.e}`).join("<br>"));
+    picks.map(p => `${p.e.includes("Hongerwinter") ? "1944–1945" : p.y}: ${p.e}`).join("<br>"));
 }
 
 /* ===== §2.4 De economische wereldcrisis ===== */
@@ -532,6 +547,18 @@ M("§2.4", "duitsland", "De crisis in Duitsland", [
   ["Hoe hielp de crisis de nationaalsocialisten?", "Mensen waren wanhopig en geloofden de nazi's, die een einde aan de werkloosheid beloofden", ["De nazi's gaven iedereen geld van de bank", "De crisis maakte de nazi's arm", "De nazi's waren tegen werk"],
     "Wat beloofden de nazi's aan werkloze mensen?", "Door de crisis waren miljoenen mensen werkloos en wanhopig. De nazi's beloofden een einde aan de werkloosheid. Zo groeide hun populariteit."]
 ]);
+M("§2.4", "newdeal", "New Deal en protectionisme", [
+  ["Wat was de <b>New Deal</b>?", "Een reeks maatregelen waarmee president Roosevelt de economische crisis in de VS wilde oplossen", ["Een handelsverdrag tussen de VS en Duitsland", "De nieuwe grondwet van de VS", "Een plan van Hitler tegen de werkloosheid"],
+    "Deal = afspraak. Denk aan president Franklin Roosevelt.", "De New Deal (vanaf 1933) was een reeks maatregelen waarmee de Amerikaanse president Franklin Roosevelt de economische crisis wilde oplossen. De overheid ging zich met de economie bemoeien."],
+  ["Wanneer begon de New Deal?", "1933", ["1929", "1918", "1939"],
+    "Hetzelfde jaar waarin Hitler aan de macht kwam.", "Roosevelt begon in 1933 met de New Deal."],
+  ["Wat is <b>protectionisme</b>?", "De eigen economie beschermen tegen buitenlandse concurrentie, bijvoorbeeld met hoge importbelastingen", ["Zoveel mogelijk handelen met het buitenland", "De banken beschermen tegen dieven", "Het leger groter maken"],
+    "Protect = beschermen.", "Protectionisme: economische politiek die de nationale economie wil beschermen tegen concurrentie vanuit andere landen, bijvoorbeeld door hoge importbelastingen."],
+  ["Wat is een <b>economische crisis</b>?", "Een periode waarin het slecht gaat met de economie en er grote werkloosheid is", ["Een plotselinge daling van de aandelenkoersen", "Een oorlog om grondstoffen", "Een periode met veel welvaart"],
+    "Let op: de plotselinge daling van de koersen is de beurskrach.", "Een economische crisis is een periode waarin het slecht gaat met de economie en waarin sprake is van grote werkloosheid. Een beurskrach is een grote en plotselinge daling van de aandelenkoersen."],
+  ["Wat is een <b>vrijemarkteconomie</b>?", "Een economie met concurrentie, waarin vraag en aanbod bepalen wat er gemaakt wordt en wat het kost", ["Een economie waarin de regering bepaalt wat bedrijven maken", "Een economie zonder geld", "Een economie waarin alles gratis is"],
+    "Vrij = de overheid bemoeit zich er weinig mee.", "In een vrijemarkteconomie bepalen vraag en aanbod wat fabrikanten produceren, wat consumenten kopen en wat de prijs is. Zo was de economie van de VS in de jaren 20."]
+]);
 T("§2.4", "keten", "Oorzaak en gevolg", () => pick([
   () => order("Zet deze oorzaken en gevolgen in de goede volgorde.", ["Europa gaat na WOI weer zelf produceren", "Overproductie in de VS", "Prijzen dalen en boeren gaan failliet", "Leningen worden niet terugbetaald en banken komen in de problemen"],
     "Begin bij het einde van de Eerste Wereldoorlog.", "Europa produceert weer zelf → overproductie in de VS → lage prijzen, boeren failliet → banken in de problemen."),
@@ -546,7 +573,9 @@ T("§2.4", "stellingen", "Stellingen juist of onjuist", () => stellingen([
   ["Veel Amerikanen kochten aandelen met geleend geld.", true, "dat maakte de beurskrach extra erg."],
   ["In de jaren 20 was er streng toezicht op de Amerikaanse banken.", false, "er was juist weinig toezicht op de banken."],
   ["Duitsland werd hard geraakt omdat de VS hun leningen terugeisten.", true, "Duitsland had dat geld nodig voor de herstelbetalingen."],
-  ["In de jaren 20 ging het slecht met de Amerikaanse economie.", false, "in de Roaring Twenties ging het juist heel goed."]
+  ["In de jaren 20 ging het slecht met de Amerikaanse economie.", false, "in de Roaring Twenties ging het juist heel goed."],
+  ["Met de New Deal wilde president Roosevelt de economische crisis oplossen.", true, "de New Deal begon in 1933."],
+  ["Protectionisme betekent dat een land zoveel mogelijk handelt met het buitenland.", false, "bij protectionisme beschermt een land zijn eigen economie, bijvoorbeeld met hoge importbelastingen."]
 ]));
 X("§2.4", "uitleg", "15 sec-uitleg: de crisis", [
   { q: "Leg uit waarom de crisis in de VS ook Duitsland hard raakte.",
@@ -658,6 +687,18 @@ M("§3.1", "jeugd", "Jeugd en cultuur", [
   ["Waarom organiseerden de nazi's boekverbrandingen?", "Boeken met ideeën die niet bij de nazi's pasten, moesten verdwijnen", ["Het was koud en ze hadden brandstof nodig", "Het was een oude traditie", "Om ruimte te maken voor nieuwe bibliotheken"],
     "Past bij een totalitaire staat en propaganda.", "Alles wat niet bij de nazi-ideeën paste, werd verboden of verbrand, ook boeken."]
 ]);
+M("§3.1", "begrip", "Begrippen §3.1", [
+  ["Wat is <b>nationaalsocialisme</b>?", "Een politieke leer waarin fascistische ideeën zijn gecombineerd met racisme en antisemitisme", ["Een leer waarin alle mensen gelijk zijn", "Een leer waarin de arbeiders de baas zijn", "Een leer waarin de koning alle macht heeft"],
+    "Het is de leer van Hitler en de NSDAP.", "Nationaalsocialisme: een politieke leer waarin fascistische ideeën zijn gecombineerd met racisme en antisemitisme."],
+  ["Wat is een <b>concentratiekamp</b>?", "Een kamp waar mensen die volgens de regering niet in de samenleving horen, zonder proces worden opgesloten", ["Een kamp waar soldaten worden getraind", "Een gevangenis voor mensen die door een rechter zijn veroordeeld", "Een kamp voor vluchtelingen"],
+    "Zonder proces = zonder rechter.", "In een concentratiekamp werden mensen zonder proces opgesloten, omdat ze volgens de regering niet thuishoorden in de samenleving."],
+  ["Wat is <b>indoctrinatie</b>?", "Het systematisch aanleren en opdringen van de ideeën van een groep of partij", ["Eerlijk onderwijs waarin je zelf mag nadenken", "Een wet die de leider alle macht geeft", "Het verbieden van alle boeken"],
+    "Denk aan de Hitlerjugend en de lessen op school.", "Indoctrinatie: het systematisch aanleren en opdringen van ideeën van een bepaalde groep of partij, bijvoorbeeld in de Hitlerjugend."],
+  ["Wie zijn de <b>Roma en Sinti</b>?", "Oost-Europese volken die van oudsher een reizend bestaan hadden", ["Een Duitse legereenheid", "Een Italiaanse partij", "De bewoners van het Rijnland"],
+    "Ze werden vroeger vaak met een scheldwoord aangeduid.", "Roma en Sinti zijn Oost-Europese volken die van oudsher een reizend bestaan hadden. De nazi's vonden hen ‘minderwaardig’."],
+  ["Wat is de <b>machtigingswet</b>?", "Een wet die Hitler de macht gaf om Duitsland zonder het parlement te besturen", ["Een wet die Joden uitsloot", "Een wet over de herstelbetalingen", "Een wet die verkiezingen verplicht maakte"],
+    "Machtiging = toestemming.", "De machtigingswet gaf Hitler de macht om Duitsland zonder tussenkomst van het parlement te besturen."]
+]);
 T("§3.1", "jaartal", "Jaartallen §3.1", () => yearQuestion("§3.1"));
 T("§3.1", "tijdlijn", "Tijdlijn 1918–1933", () => Math.random() < .5 ? timeline(["§2.4", "§3.1"])
   : order("Zet deze stappen in de goede volgorde.", ["De Rijksdagbrand", "Hitler geeft de communisten de schuld", "De machtigingswet: Hitler krijgt alle macht", "Alle andere partijen worden verboden: dictatuur"],
@@ -714,6 +755,8 @@ M("§3.2", "munchen", "Conferentie van München (1938)", [
     "Hier woonden veel Duitssprekenden.", "Hitler wilde het Sudetenland, een deel van Tsjechoslowakije."],
   ["Welke landen zaten bij de Conferentie van München?", "Duitsland, Engeland, Frankrijk en Italië", ["Duitsland, de Sovjet-Unie, de VS en Japan", "Alleen Duitsland en Tsjechoslowakije", "Engeland, Frankrijk, de VS en de Sovjet-Unie"],
     "Eén belangrijke leider was niet uitgenodigd: Stalin.", "In München zaten de leiders van Duitsland, Engeland, Frankrijk en Italië. Stalin was niet uitgenodigd en voelde zich buitengesloten."],
+  ["Wat was de <b>appeasementpolitiek</b>?", "Groot-Brittannië en Frankrijk gaven steeds toe aan Hitler om een oorlog te voorkomen", ["Groot-Brittannië en Frankrijk vielen Duitsland meteen aan", "Hitler gaf steeds toe aan Groot-Brittannië", "Duitsland en de Sovjet-Unie sloten vrede"],
+    "Appeasement = verzoening, sussen.", "Appeasementpolitiek (verzoeningspolitiek): Groot-Brittannië en Frankrijk gaven in de jaren 30 steeds toe aan de eisen van Hitler om een oorlog te voorkomen. München (1938) is het bekendste voorbeeld."],
   ["Wat was het resultaat van de Conferentie van München?", "Hitler mocht het Sudetenland hebben, want niemand wilde oorlog", ["Hitler moest zijn leger opheffen", "Tsjechoslowakije kreeg een stuk van Duitsland", "De oorlog begon meteen"],
     "Engeland en Frankrijk wilden koste wat kost vrede.", "Niemand wilde oorlog, dus Hitler mocht het Sudetenland hebben. Uiteindelijk nam hij het hele land in."]
 ]);
@@ -809,6 +852,275 @@ X("§3.2", "uitleg", "15 sec-uitleg: de oorlog", [
     keys: ["grondstoffen: graan en olie", "het communisme verslaan", "operatie Barbarossa (1941)"] }
 ]);
 
+/* ===== §3.3 De massamoord op de Joden (boek p.124–130) =====
+   Serieus onderwerp: rustige feedback, geen confetti (zie check en rateModel). */
+M("§3.3", "europa", "Antisemitisme in Europa", [
+  ["Wat is een <b>getto</b>?", "Een afgesloten wijk van een stad waar Joden verplicht woonden", ["Een kamp waar mensen werden vermoord", "Een Joodse kerk", "Een land waar alleen Joden wonen"],
+    "Al vanaf de middeleeuwen moesten Joden vaak apart wonen.", "Een getto is een afgesloten wijk van een stad waar Joden verplicht woonden. Dat gebeurde al vanaf de middeleeuwen."],
+  ["Wat is een <b>pogrom</b>?", "Een georganiseerde en gewelddadige aanval op Joden", ["Een wet tegen Joden", "Een Joods feest", "Een kamp in Oost-Europa"],
+    "Het was een aanval door de niet-Joodse bevolking.", "Een pogrom is een georganiseerde en gewelddadige aanval op Joden. Joden werden vaak de zondebok voor rampen, oorlogen en ziektes."],
+  ["Waarom kregen Joden in Europa al eeuwen de schuld van rampen, oorlogen en epidemieën?", "Ze waren een minderheid met een eigen geloof, taal en gewoonten, en werden de zondebok", ["Ze hadden die rampen echt veroorzaakt", "Ze waren de rijkste groep van Europa", "Ze woonden alleen in Duitsland"],
+    "Zondebok = iemand die de schuld krijgt van iets wat hij niet heeft gedaan.", "Joden waren een minderheid in christelijk Europa, met een eigen taal, eigen gewoonten en een ander geloof. Daardoor werden ze de zondebok."],
+  ["Hoe zorgde het nationalisme in de 19e eeuw voor nieuw antisemitisme?", "Joden zouden tot een ander volk horen en niet trouw zijn aan het vaderland", ["Joden mochten ineens geen handel meer drijven", "Joden moesten allemaal in het leger", "Nationalisten wilden dat Joden de baas werden"],
+    "Nationalisme gaat over ‘ons volk’. Wie hoorde er volgens nationalisten niet bij?", "De getto's verdwenen, maar nationalisten zeiden dat Joden bij een ander volk hoorden en niet trouw waren aan het vaderland."],
+  ["Hoeveel procent van de Duitsers was in 1933 Joods?", "Minder dan 1%", ["Ongeveer 10%", "Ongeveer 25%", "Meer dan de helft"],
+    "Het was een heel kleine groep.", "Minder dan 1% van de Duitsers was Joods. Toch waren veel Duitsers antisemitisch, en de nazi's gaven de Joden de schuld van de ellende na WOI."]
+]);
+M("§3.3", "uitsluiting", "Uitsluiting (vanaf 1933)", [
+  ["Wat betekent <b>uitsluiting</b>?", "Ervoor zorgen dat een bevolkingsgroep niet volwaardig kan meedoen aan de samenleving", ["Een bevolkingsgroep oppakken en opsluiten", "Een volk uitmoorden", "Een land bezetten"],
+    "Uitsluiten = buitensluiten, niet laten meedoen.", "Uitsluiting: ervoor zorgen dat een bepaalde bevolkingsgroep niet op een volwaardige manier kan deelnemen aan de samenleving."],
+  ["Wat waren de <b>Neurenberger rassenwetten</b> (1935)?", "Wetten waardoor Joden geen volwaardige burgers meer waren en niet met niet-Joden mochten trouwen", ["Wetten die alle andere partijen verboden", "Wetten die Hitler alle macht gaven", "Wetten die het leger groter maakten"],
+    "De nazi's wilden het ‘Germaanse ras’ ‘zuiver’ houden.", "Door de Neurenberger rassenwetten van 1935 waren Joden geen volwaardige burgers meer. Een huwelijk tussen een Jood en een niet-Jood werd strafbaar."],
+  ["Welke maatregel tegen Joden kwam er al in april 1933?", "Een boycot: ‘Koop niet bij Joden!’", ["De Rijkskristalnacht", "Deportatie naar vernietigingskampen", "De Februaristaking"],
+    "Er stonden SA-mannen met borden voor Joodse winkels.", "In april 1933 was er een boycot van Joodse winkels. Joden werden ontslagen en later onteigend. Ze mochten niet meer in parken en zwembaden komen."],
+  ["Hoe reageerden de meeste Duitsers op de uitsluiting van Joden?", "Er was nauwelijks protest", ["Er waren grote stakingen", "Het leger kwam in opstand", "Ze stemden massaal tegen Hitler"],
+    "Denk aan de totalitaire staat: kritiek was gevaarlijk.", "Er was nauwelijks protest tegen de uitsluiting van Joden."]
+]);
+M("§3.3", "vervolging", "Vervolging: Kristallnacht en razzia's", [
+  ["Wat gebeurde er tijdens de <b>Rijkskristalnacht</b> (9 op 10 november 1938)?", "Joodse winkels, bedrijven en synagogen in heel Duitsland werden vernield en in brand gestoken", ["De Rijksdag werd in brand gestoken", "Duitsland viel Polen binnen", "Joden kregen weer gelijke rechten"],
+    "Kristal = glas. Letterlijk: ‘nacht van het gebroken glas’.", "In de Rijkskristalnacht vielen nazi's in heel Duitsland Joodse winkels, bedrijven en synagogen aan. Tientallen Joden werden gedood."],
+  ["Wat is een <b>razzia</b>?", "Een korte actie van politie of leger om alle leden van een bepaalde groep in een gebied op te pakken", ["Een gewelddadige aanval op Joodse winkels", "Een staking tegen de bezetter", "Een wet tegen Joden"],
+    "Na de Kristallnacht werd er van deur tot deur gezocht.", "Bij een razzia pakken militairen of de politie in een gebied alle leden van een groep op, bijvoorbeeld Joden. Na de Kristallnacht werden zo 30.000 Joden naar concentratiekampen gebracht."],
+  ["Welke andere groepen werden ook zonder proces opgesloten?", "Politieke tegenstanders, Roma en Sinti en homoseksuelen", ["Alleen buitenlandse soldaten", "Leden van de NSDAP", "Boeren en arbeiders"],
+    "Denk aan de rassenleer en aan Hitlers politieke vijanden.", "Naast Joden werden ook politieke tegenstanders, Roma en Sinti en homoseksuelen zonder proces opgesloten in concentratiekampen."],
+  ["Veel Joden wilden na de Kristallnacht vluchten. Waarom lukte dat vaak niet?", "Europese landen sloten hun grenzen; ook Nederland stuurde vluchtelingen terug", ["Joden mochten van de nazi's niet reizen", "Er waren geen treinen meer", "Ze wilden zelf niet weg"],
+    "Kijk naar wat de buurlanden deden.", "Na de Kristallnacht sloten de Europese landen hun grenzen voor Joodse vluchtelingen. Ook Nederland stuurde vluchtelingen terug."]
+]);
+T("§3.3", "fasen", "Uitsluiting, vervolging of massamoord?", () => Math.random() < .25
+  ? order("Zet de drie fasen van de Jodenvervolging in de goede volgorde.", ["Uitsluiting (bijv. de Neurenberger rassenwetten)", "Vervolging (bijv. de Rijkskristalnacht en razzia's)", "Massamoord (bijv. de vernietigingskampen)"],
+    "Het werd steeds erger: eerst buitensluiten, dan opjagen, dan…", "Uitsluiting (vanaf 1933) → vervolging (vanaf 1938) → massamoord, de Holocaust (vanaf 1941–1942).")
+  : (() => {
+    const [what, fase, why] = pick([
+      ["de Neurenberger rassenwetten", "Uitsluiting", "Joden mochten niet meer volwaardig meedoen."],
+      ["de boycot van Joodse winkels (1933)", "Uitsluiting", "Joden werden buitengesloten uit het economische leven."],
+      ["een verbod voor Joden op parken en zwembaden", "Uitsluiting", "Joden mochten niet meer meedoen aan het gewone leven."],
+      ["het ontslag van Joodse ambtenaren", "Uitsluiting", "Joden werden buitengesloten van werk bij de overheid."],
+      ["de Rijkskristalnacht", "Vervolging", "Joden werden gewelddadig aangevallen en opgejaagd."],
+      ["een razzia", "Vervolging", "Joden werden opgepakt en opgesloten."],
+      ["een pogrom", "Vervolging", "een gewelddadige aanval hoort bij vervolging."],
+      ["het opsluiten van Joden in een concentratiekamp", "Vervolging", "vervolging is opjagen en opsluiten."],
+      ["het vergassen van Joden in Auschwitz-Birkenau", "Massamoord", "een vernietigingskamp was bedoeld om zoveel mogelijk mensen te vermoorden."],
+      ["het doodschieten van Joden door speciale legereenheden in Oost-Europa", "Massamoord", "eind 1941 waren zo al ruim een miljoen Joden vermoord."]
+    ]);
+    return mc(`Bij welke fase van de Jodenvervolging hoort <b>${what}</b>?`, fase, ["Uitsluiting", "Vervolging", "Massamoord"].filter(f => f !== fase),
+      "Uitsluiting = niet laten meedoen. Vervolging = opjagen en opsluiten. Massamoord = doden.", `${what[0].toUpperCase() + what.slice(1)} hoort bij <b>${fase.toLowerCase()}</b>: ${why}`);
+  })());
+M("§3.3", "holocaust", "De Holocaust", [
+  ["Wat was de <b>Holocaust</b>?", "De moord op zes miljoen Joden in de Tweede Wereldoorlog", ["De Duitse inval in Polen", "De bezetting van Nederland", "Het verdrag na de Eerste Wereldoorlog"],
+    "Een ander woord ervoor is Shoah.", "De Holocaust (ook Shoah genoemd) is de moord op zes miljoen Joden in de Tweede Wereldoorlog."],
+  ["Wat is het verschil tussen een concentratiekamp en een <b>vernietigingskamp</b>?", "Een vernietigingskamp was bedoeld om zoveel mogelijk gevangenen te vermoorden", ["Er is geen verschil", "In een vernietigingskamp zaten alleen soldaten", "Een vernietigingskamp lag altijd in Nederland"],
+    "Concentratiekamp: mensen zonder proces opsluiten. En een vernietigingskamp?", "In een concentratiekamp werden mensen zonder proces opgesloten. Een vernietigingskamp was bedoeld om zoveel mogelijk gevangenen te vermoorden, bijvoorbeeld in gaskamers."],
+  ["Welk rijtje bestaat uit vernietigingskampen?", "Auschwitz-Birkenau, Sobibór, Treblinka", ["Westerbork, Amersfoort, Vught", "Berlijn, München, Neurenberg", "Stalingrad, Normandië, Pearl Harbor"],
+    "Westerbork, Amersfoort en Vught waren doorgangskampen in Nederland.", "Auschwitz-Birkenau, Sobibór en Treblinka waren vernietigingskampen. Westerbork, Amersfoort en Vught waren doorgangskampen."],
+  ["Wat betekent <b>Shoah</b>?", "‘Ramp’ in het Hebreeuws; een ander woord voor de Holocaust", ["‘Vrede’ in het Duits", "Een Joods feest", "Een kamp in Polen"],
+    "Het is Hebreeuws.", "Shoah is een ander woord voor de Holocaust. Letterlijk betekent het ‘ramp’ in het Hebreeuws."],
+  ["Wat is <b>genocide</b>?", "Volkenmoord: het uitmoorden van een volk", ["Een gewelddadige aanval op winkels", "Een wet tegen een bevolkingsgroep", "Het verbergen van onderduikers"],
+    "Genos = volk.", "Genocide = volkenmoord. De Holocaust is de grootste genocide van de moderne tijd."],
+  ["Waarom noemt het boek de Holocaust extra huiveringwekkend?", "De moord was fabrieksmatig georganiseerd", ["Er waren maar weinig slachtoffers", "Niemand in Duitsland wist ervan", "Het gebeurde heel kort"],
+    "Denk aan treinen, kampen en gaskamers, alles volgens plan.", "De massamoord was fabrieksmatig georganiseerd: oppakken, wegvoeren per trein en vermoorden in vernietigingskampen."],
+  ["Vanaf wanneer werden grote groepen Joden tegelijk vergast?", "Januari 1942", ["November 1938", "September 1939", "Mei 1945"],
+    "Eerst werden Joden in Oost-Europa doodgeschoten. Daarna zochten de nazi's een ‘snellere’ manier.", "Vanaf januari 1942 werden grote groepen Joden tegelijk vergast in vernietigingskampen. Daarvoor waren er al ruim een miljoen doodgeschoten in Polen en de Sovjet-Unie."],
+  ["Welke groep werd naast de Joden ook massaal vermoord (ongeveer een half miljoen mensen)?", "Roma en Sinti", ["Engelse soldaten", "Italianen", "Leden van de NSB"],
+    "Ook deze groep was volgens de nazi's ‘minderwaardig’.", "Naast zes miljoen Joden werden ongeveer een half miljoen Roma en Sinti vermoord."]
+]);
+M("§3.3", "deportatie", "Wegvoeren naar de kampen", [
+  ["Hoe werden Joden in de bezette landen vanaf 1942 opgepakt?", "Ze kregen een oproep om zich met bagage te melden", ["Ze werden uitgenodigd om te emigreren", "Ze moesten zich laten registreren voor het leger", "Ze kregen een brief van de koningin"],
+    "Het was een systematische aanpak, met papieren.", "Vanaf 1942 kregen Joden een oproep om zich met bagage te melden. Daarna werden ze weggevoerd."],
+  ["Welke kampen in Nederland waren <b>doorgangskampen</b>?", "Westerbork, Amersfoort en Vught", ["Auschwitz, Sobibór en Treblinka", "Bergen-Belsen en Dachau", "Rotterdam, Arnhem en Leiden"],
+    "Doorgang = je gaat er doorheen, op weg naar iets anders.", "Westerbork, Amersfoort en Vught waren doorgangskampen. Van daaruit gingen treinen naar de vernietigingskampen."],
+  ["Waarom werden veel Joodse onderduikers toch gevonden?", "Ze werden vaak verraden, voor een beloning", ["Ze gaven zichzelf allemaal aan", "De Duitsers hadden camera's", "Onderduiken was toegestaan"],
+    "Er was geld te verdienen met verraad.", "Sommige Joden doken onder, maar ze werden vaak verraden voor een beloning."],
+  ["Wat zeiden de nazi's tegen mensen die naar de gaskamer werden gebracht?", "Dat ze gingen douchen", ["Dat ze naar huis mochten", "Dat ze gingen werken in een fabriek", "Niets, ze wisten het allemaal"],
+    "Het was een leugen om mensen rustig te houden.", "De meeste mensen gingen direct naar de gaskamers. De nazi's logen dat ze een douche kregen."]
+]);
+M("§3.3", "annefrank", "Anne Frank", [
+  ["Waar werd Anne Frank in 1929 geboren?", "In Duitsland", ["In Amsterdam", "In Polen", "In België"],
+    "Het gezin verhuisde later naar Amsterdam.", "Anne Frank werd in 1929 in Duitsland geboren. Het gezin verhuisde naar Amsterdam."],
+  ["Hoe lang zat Anne Frank ondergedoken?", "Van juli 1942 tot augustus 1944", ["Van mei 1940 tot mei 1945", "Een paar weken in 1943", "Van 1933 tot 1938"],
+    "Ze dook onder in het jaar dat de deportaties in Nederland begonnen.", "Anne Frank zat van juli 1942 tot augustus 1944 ondergedoken in een grachtenpand in Amsterdam. Daar schreef ze haar dagboek."],
+  ["Wat gebeurde er met Anne Frank nadat ze verraden was?", "Via Westerbork naar Auschwitz-Birkenau; ze stierf in Bergen-Belsen", ["Ze kon vluchten naar Engeland", "Ze werd vrijgelaten in 1944", "Ze werd verzetsstrijder"],
+    "Westerbork was een doorgangskamp.", "Anne Frank ging via Westerbork naar Auschwitz-Birkenau. Ze stierf op 15-jarige leeftijd in Bergen-Belsen aan ondervoeding, verwaarlozing en ziekte."]
+]);
+M("§3.3", "begrip", "Begrippen §3.3", [
+  ["Welk begrip hoort bij: <i>afgesloten wijk van een stad waar Joden verplicht woonden</i>?", "Getto", ["Razzia", "Pogrom", "Vernietigingskamp"],
+    "Dit bestond al in de middeleeuwen.", "Een getto is een afgesloten wijk van een stad waar Joden verplicht woonden."],
+  ["Welk begrip hoort bij: <i>georganiseerde en gewelddadige aanval op Joden</i>?", "Pogrom", ["Getto", "Uitsluiting", "Shoah"],
+    "De Rijkskristalnacht was er een voorbeeld van.", "Een pogrom is een georganiseerde en gewelddadige aanval op Joden."],
+  ["Welk begrip hoort bij: <i>kortdurende actie om alle leden van een groep in een gebied op te pakken</i>?", "Razzia", ["Pogrom", "Getto", "Collaboratie"],
+    "Van deur tot deur.", "Een razzia is een kortdurende actie door militairen of de politie, met het doel alle leden van een bepaalde groep op te pakken."],
+  ["Welk begrip hoort bij: <i>volkenmoord</i>?", "Genocide", ["Pogrom", "Razzia", "Uitsluiting"],
+    "Genos = volk.", "Genocide = volkenmoord."],
+  ["Welk begrip hoort bij: <i>ander woord voor de Holocaust, letterlijk ‘ramp’ in het Hebreeuws</i>?", "Shoah", ["Getto", "Pogrom", "Genocide"],
+    "Hebreeuws woord.", "Shoah is een ander woord voor de Holocaust."],
+  ["Bij welk kenmerkend aspect hoort de Holocaust?", "De Duitse bezetting en de Jodenvervolging", ["Het voeren van twee wereldoorlogen", "De economische crisis van 1929", "De Russische Revolutie"],
+    "Een kenmerkend aspect is een typisch kenmerk van een tijdvak.", "De Holocaust hoort bij het kenmerkende aspect ‘de Duitse bezetting en de Jodenvervolging’. Ook ‘het racistische en totalitaire karakter van het nationaalsocialisme’ past erbij."]
+]);
+T("§3.3", "jaartal", "Jaartallen §3.3", () => yearQuestion("§3.3"));
+T("§3.3", "tijdlijn", "Tijdlijn Jodenvervolging", () => timeline(["§3.3"]));
+T("§3.3", "stellingen", "Stellingen juist of onjuist", () => stellingen([
+  ["De Neurenberger rassenwetten zijn een voorbeeld van uitsluiting.", true, "Joden waren daardoor geen volwaardige burgers meer."],
+  ["De Rijkskristalnacht is een voorbeeld van uitsluiting.", false, "de Kristallnacht was een gewelddadige aanval: dat is vervolging."],
+  ["In 1933 was ongeveer een kwart van de Duitsers Joods.", false, "minder dan 1% van de Duitsers was Joods."],
+  ["Westerbork was een doorgangskamp in Nederland.", true, "vandaar gingen treinen naar de vernietigingskampen."],
+  ["Auschwitz-Birkenau was een doorgangskamp in Nederland.", false, "Auschwitz-Birkenau was een vernietigingskamp in Polen."],
+  ["Na de Kristallnacht nam Nederland alle Joodse vluchtelingen op.", false, "ook Nederland stuurde vluchtelingen terug."],
+  ["Tijdens de Holocaust werden zes miljoen Joden vermoord.", true, "daarnaast ongeveer een half miljoen Roma en Sinti."],
+  ["Een razzia is een actie om gericht een bevolkingsgroep op te pakken.", true, "na de Kristallnacht werden zo 30.000 Joden opgepakt."],
+  ["Een getto is een kamp waar Joden werden vergast.", false, "een getto is een afgesloten wijk van een stad waar Joden verplicht woonden."]
+]));
+X("§3.3", "uitleg", "15 sec-uitleg: Jodenvervolging", [
+  { q: "Leg uit dat de Jodenvervolging in Duitsland steeds erger werd.",
+    model: "Eerst was er <b>uitsluiting</b>: vanaf 1933 een boycot en in 1935 de Neurenberger rassenwetten. Daarna kwam <b>vervolging</b>: in 1938 de Rijkskristalnacht en razzia's. <b>Uiteindelijk</b> volgde de massamoord in vernietigingskampen, vanaf 1942.",
+    keys: ["uitsluiting (boycot 1933, Neurenberger rassenwetten 1935)", "vervolging (Kristallnacht en razzia's, 1938)", "massamoord / Holocaust (vernietigingskampen, vanaf 1942)"] },
+  { q: "Leg uit waarom de Neurenberger rassenwetten een voorbeeld zijn van uitsluiting.",
+    model: "De Neurenberger rassenwetten zijn uitsluiting, <b>omdat</b> Joden daardoor geen volwaardige burgers meer waren. Ze mochten niet meedoen aan het bestuur en niet met niet-Joden trouwen. <b>Dus</b> konden ze niet meer volwaardig meedoen aan de samenleving.",
+    keys: ["Joden geen volwaardige burgers meer", "niet meedoen aan het bestuur / niet trouwen met niet-Joden", "uitsluiting = niet volwaardig kunnen meedoen"] },
+  { q: "Leg uit hoe de massamoord op de Joden georganiseerd was.",
+    model: "Joden kregen een oproep om zich te melden en werden opgepakt. Ze gingen naar een doorgangskamp, zoals Westerbork, en daarna per trein naar een vernietigingskamp, zoals Auschwitz-Birkenau. Daar werden de meesten direct vergast. <b>Dus</b> was het een fabrieksmatige aanpak.",
+    keys: ["oproep / opgepakt (razzia)", "doorgangskamp (Westerbork, Amersfoort, Vught)", "per trein naar een vernietigingskamp", "vergast: fabrieksmatig"] },
+  { q: "Leg uit wat het verschil is tussen een concentratiekamp en een vernietigingskamp.",
+    model: "In een concentratiekamp werden mensen zonder proces opgesloten, omdat ze volgens de regering niet in de samenleving hoorden. Een vernietigingskamp was bedoeld om zoveel mogelijk gevangenen te vermoorden. <b>Dus</b> was het doel anders: opsluiten tegenover vermoorden.",
+    keys: ["concentratiekamp: opsluiten zonder proces", "vernietigingskamp: zoveel mogelijk mensen vermoorden", "voorbeeld vernietigingskamp: Auschwitz-Birkenau, Sobibór, Treblinka"] }
+]);
+
+/* ===== §3.4 De bezetting van Nederland (boek p.131–136) ===== */
+M("§3.4", "inval", "Mei 1940", [
+  ["Wanneer viel Duitsland Nederland binnen?", "10 mei 1940", ["1 september 1939", "14 mei 1941", "6 juni 1944"],
+    "Het was in de lente van 1940.", "Op 10 mei 1940 viel Duitsland Nederland binnen. Het was het eerste buitenlandse leger op Nederlands grondgebied sinds 1813."],
+  ["Waarom bombardeerden de Duitsers op 14 mei 1940 Rotterdam?", "Om Nederland te dwingen zich snel over te geven", ["Omdat Rotterdam de hoofdstad was", "Omdat daar de koningin woonde", "Per ongeluk; ze wilden Engeland raken"],
+    "Het Nederlandse leger bood meer verzet dan de Duitsers hadden verwacht.", "Het Nederlandse leger bood meer verzet dan verwacht. De Duitsers bombardeerden Rotterdam (650 tot 900 doden) en dreigden met andere steden. Op 15 mei gaf Nederland zich over."],
+  ["Wat deden koningin Wilhelmina en de regering na de Duitse inval?", "Ze vluchtten naar Groot-Brittannië en werkten vanuit Londen aan de bevrijding", ["Ze bleven in Den Haag en werkten samen met Hitler", "Ze vluchtten naar Nederlands-Indië", "Ze werden gevangengenomen"],
+    "Ze zaten in Londen.", "Regering en koningin vluchtten naar Groot-Brittannië. Vanuit Londen werkten ze met de geallieerden aan de bevrijding."],
+  ["Waarom kon het Nederlandse leger de Duitsers niet tegenhouden?", "Het was slecht bewapend en slecht getraind", ["Het had geen soldaten", "Het vocht aan de kant van Duitsland", "Het was in Azië"],
+    "Nederland hoopte neutraal te blijven, zoals in WOI, en had weinig in het leger gestoken.", "Het Nederlandse leger was slecht bewapend en getraind. Na vijf dagen, op 15 mei 1940, gaf Nederland de strijd op."]
+]);
+T("§3.4", "gevolgen", "Gevolgen van de bezetting", () => Math.random() < .3
+  ? mc("Welke gevolgen had de bezetting voor het <b>bestuur</b> van Nederland?", "De democratie werd afgeschaft, het parlement ontbonden en er kwam Duits bestuur", ["Er kwamen vrije verkiezingen", "De koningin bleef gewoon regeren in Den Haag", "Er veranderde niets"],
+      "Politiek-bestuurlijk = wie de baas is in het land.", "Er kwam Duits bestuur. De democratie werd afgeschaft en het parlement ontbonden. Nederlandse ambtenaren bleven werken, maar onder Duitse leiding.")
+  : (() => {
+    const [what, dom, why] = pick([
+      ["het parlement wordt ontbonden", "Politiek-bestuurlijk", "het gaat over wie het land bestuurt."],
+      ["Nederlandse ambtenaren werken onder Duitse leiding", "Politiek-bestuurlijk", "het gaat over het bestuur van het land."],
+      ["de democratie wordt afgeschaft", "Politiek-bestuurlijk", "het gaat over wie de macht heeft."],
+      ["Nederlandse mannen moeten vanaf 1942 in Duitsland werken", "Economisch", "Duitsland had een tekort aan arbeidskrachten."],
+      ["Nederlandse producten gaan naar Duitsland", "Economisch", "het gaat over productie en handel."],
+      ["de Duitsers roven aan het eind van de oorlog treinen en machines", "Economisch", "het gaat over goederen en de economie."],
+      ["er komt censuur op kranten", "Cultureel", "het gaat over wat je mag zeggen, lezen en horen."],
+      ["radio's moeten worden ingeleverd", "Cultureel", "zo konden mensen niet meer naar ander nieuws luisteren."],
+      ["de vrijheid van meningsuiting wordt afgeschaft", "Cultureel", "het gaat over ideeën en meningen."],
+      ["steden worden gebombardeerd, soms per ongeluk", "Dagelijks leven", "het gaat over hoe het leven van gewone mensen was."],
+      ["delen van Nederland worden onder water gezet", "Dagelijks leven", "het gaat over oorlogsgeweld in het leven van gewone mensen."]
+    ]);
+    return mc(`Bij welk gebied hoort dit gevolg van de bezetting: <b>${what}</b>?`, dom, ["Politiek-bestuurlijk", "Economisch", "Cultureel", "Dagelijks leven"].filter(d => d !== dom),
+      "Politiek-bestuurlijk = bestuur. Economisch = werk, geld, spullen. Cultureel = media, meningen, kunst. Dagelijks leven = hoe gewone mensen leefden.", `Dit hoort bij <b>${dom.toLowerCase()}</b>: ${why}`);
+  })());
+M("§3.4", "joden-nl", "Jodenvervolging in Nederland", [
+  ["Hoeveel Joden woonden er in 1940 in Nederland?", "Ongeveer 140.000", ["Ongeveer 14.000", "Ongeveer 1,4 miljoen", "Ongeveer 6 miljoen"],
+    "Zes miljoen is het aantal slachtoffers in heel Europa.", "In Nederland woonden ongeveer 140.000 Joden."],
+  ["Hoeveel van de 107.000 Joden die uit Nederland werden weggevoerd, overleefden de kampen?", "Ongeveer 5.000", ["Ongeveer 50.000", "Ongeveer 100.000", "Niemand"],
+    "Het was een heel klein deel.", "Van de 107.000 weggevoerde Joden overleefden er maar 5.000. Bijna 73% van de Joden in Nederland werd vermoord: bijna nergens in West-Europa was dat zo hoog."],
+  ["Zet in de goede volgorde: wat gebeurde er met de Joden in Nederland?", "1940 ontslag Joodse ambtenaren → 1941 verboden voor parken en bioscopen → 1942 deportatie", ["1942 deportatie → 1941 verboden voor parken → 1940 ontslag", "1941 deportatie → 1940 verboden → 1942 ontslag", "1940 deportatie → 1941 ontslag → 1942 verboden"],
+    "Ook in Nederland: eerst uitsluiting, dan vervolging.", "1940: Joodse ambtenaren ontslagen. 1941: Joden mogen niet meer in parken, zwembaden, bioscopen en restaurants. 1942: vervolging en deportatie begint."]
+]);
+M("§3.4", "reactie", "Hoe reageerden Nederlanders?", [
+  ["Wat deden de meeste Nederlanders tijdens de bezetting?", "Ze probeerden door te gaan met hun leven en hoopten op een snelle bevrijding", ["Ze gingen allemaal in het verzet", "Ze werden allemaal lid van de NSB", "Ze vluchtten naar Engeland"],
+    "De meesten waren geen helden en geen verraders.", "De meeste Nederlanders probeerden gewoon door te gaan en hoopten op een snelle bevrijding. Ze werkten de Duitsers niet echt tegen."],
+  ["Wat was <b>Radio Oranje</b>?", "De radiozender van de Nederlandse regering in Londen", ["De radiozender van de NSB", "Een Duitse propagandazender", "Een zender met alleen muziek"],
+    "Oranje = het koningshuis.", "Radio Oranje was de zender van de regering in Londen. Wie zijn radio niet had ingeleverd, luisterde er stiekem naar."],
+  ["Waarom doken veel Nederlandse mannen onder?", "Ze weigerden om in Duitsland te gaan werken", ["Ze wilden lid worden van de NSB", "Ze waren bang voor de Engelsen", "Het was verplicht"],
+    "Vanaf 1942 moesten mannen in Duitsland werken.", "Mannen die weigerden in Duitsland te werken, doken onder."]
+]);
+M("§3.4", "nsb", "NSB en collaboratie", [
+  ["Wat was de <b>NSB</b>?", "Een Nederlandse politieke beweging onder leiding van Anton Mussert, die met de Duitse bezetter samenwerkte", ["De verzetsbeweging in Nederland", "De Nederlandse regering in Londen", "Een Duitse legereenheid"],
+    "Nationaal-Socialistische Beweging.", "De NSB (Nationaal-Socialistische Beweging) werd in 1931 opgericht door Anton Mussert en werkte samen met de Duitse bezetter."],
+  ["Wat is <b>collaboratie</b>?", "Samenwerking met de bezetter van een land", ["Het actief tegenwerken van de bezetter", "Onderduiken", "Een staking"],
+    "Collaborer = samenwerken (Frans).", "Collaboratie = samenwerking met de bezetter. Collaborateurs werden bijvoorbeeld burgemeester of gingen vrijwillig voor Duitsland vechten."],
+  ["Welk rijtje kenmerken past bij de NSB?", "Nationalistisch, militaristisch, antidemocratisch en antisemitisch", ["Democratisch, vredelievend en tolerant", "Communistisch en tegen Duitsland", "Neutraal en tegen elk leger"],
+    "Lijkt op de nazi's.", "De NSB was nationalistisch, militaristisch, antidemocratisch en antisemitisch, net als de nazi's."],
+  ["Een affiche uit 1943 vraagt: ‘Wie van deze twee is de ware Nederlander?’ Naast een man met een Wilhelmina-speldje staat een vrijwilliger in het Duitse leger. Wat wil de maker?", "Mensen overhalen om vrijwillig voor Duitsland tegen de Sovjet-Unie te vechten", ["Mensen oproepen om in het verzet te gaan", "Reclame maken voor de koningin", "Mensen waarschuwen voor de NSB"],
+    "De maker was een NSB-aanhanger. Wie is volgens hem de ‘echte’ Nederlander?", "Het affiche is NSB-propaganda: de vrijwilliger in het Duitse leger wordt als de ware Nederlander neergezet."]
+]);
+M("§3.4", "verzet", "Verzet en Februaristaking", [
+  ["Wat is <b>verzet</b>?", "Het actief tegenwerken van de bezetter", ["Samenwerken met de bezetter", "Gewoon doorgaan met je leven", "Je radio inleveren"],
+    "Actief = je doet echt iets.", "Verzet = het actief tegenwerken van de bezetter. Dat deed maar een kleine groep."],
+  ["Wat is <b>geen</b> voorbeeld van verzet?", "Burgemeester worden voor de NSB", ["Illegale kranten verspreiden", "Persoonsbewijzen vervalsen", "Neergeschoten geallieerde piloten helpen"],
+    "Drie zijn tegenwerken, één is samenwerken.", "Verzet: onderduiken, illegale kranten, (Joodse) onderduikers verbergen, persoonsbewijzen vervalsen, piloten helpen, aanslagen plegen. NSB-burgemeester worden is collaboratie."],
+  ["Wat was de <b>Februaristaking</b> (1941)?", "Een staking van twee dagen in Amsterdam en andere steden, na een razzia op Joden", ["Een staking tegen de hoge prijzen", "Een staking van Duitse soldaten", "Een staking in 1945 voor de bevrijding"],
+    "Het begon na een razzia waarbij honderden Joden werden opgepakt.", "Na een razzia legden arbeiders in Amsterdam en andere steden twee dagen het werk neer. De staking werd keihard neergeslagen en stakingsleiders werden doodgeschoten."],
+  ["Waarom is de Februaristaking zo bijzonder?", "Het was het grootste openlijke protest tegen de Jodenvervolging in bezet Europa", ["Het was de eerste staking ooit in Nederland", "De Duitsers gaven daarna toe", "De NSB deed mee"],
+    "Openlijk = iedereen kon het zien.", "De Februaristaking was het grootste openlijke protest tegen de Jodenvervolging in heel bezet Europa."],
+  ["Hoeveel verzetsmensen werden in Nederland vermoord?", "Ongeveer 2.000", ["Ongeveer 20", "Ongeveer 200.000", "Niemand"],
+    "Verzet was levensgevaarlijk.", "Ongeveer 2.000 verzetsmensen werden vermoord."]
+]);
+T("§3.4", "keuze", "Collaboratie, verzet of aanpassen?", () => {
+  const [what, k, why] = pick([
+    ["een NSB'er wordt burgemeester", "Collaboratie", "hij werkt samen met de bezetter."],
+    ["een man meldt zich vrijwillig om voor Duitsland te vechten", "Collaboratie", "hij helpt de bezetter."],
+    ["iemand verraadt onderduikers voor een beloning", "Collaboratie", "hij helpt de bezetter."],
+    ["een vrouw vervalst persoonsbewijzen", "Verzet", "ze werkt de bezetter actief tegen."],
+    ["een gezin verbergt Joodse onderduikers", "Verzet", "zo werken ze de bezetter actief tegen."],
+    ["arbeiders doen mee aan de Februaristaking", "Verzet", "ze protesteren openlijk tegen de Jodenvervolging."],
+    ["iemand verspreidt illegale kranten", "Verzet", "zo werkt hij de bezetter actief tegen."],
+    ["een bakker gaat gewoon door met zijn werk en hoopt op een snelle bevrijding", "Aanpassen", "zo deden de meeste Nederlanders het."],
+    ["een moeder levert haar radio in, omdat het moet", "Aanpassen", "ze volgt de regels, maar helpt de bezetter niet actief."]
+  ]);
+  return mc(`Collaboratie, verzet of aanpassen? <b>${what[0].toUpperCase() + what.slice(1)}.</b>`, k, ["Collaboratie", "Verzet", "Aanpassen"].filter(x => x !== k),
+    "Collaboratie = samenwerken met de bezetter. Verzet = actief tegenwerken. Aanpassen = gewoon doorgaan.", `<b>${k}</b>: ${why}`);
+});
+M("§3.4", "bevrijding", "De bevrijding", [
+  ["Welk deel van Nederland werd in september–oktober 1944 al bevrijd?", "Het zuiden", ["Het westen", "Het noorden", "Heel Nederland"],
+    "Bij Arnhem lukte het niet om de Rijn over te steken.", "In september–oktober 1944 werd Zuid-Nederland bevrijd. Bij Arnhem lukte het de geallieerden niet de Rijn over te steken. Boven de rivieren bleven de Duitsers de baas."],
+  ["Wat was de <b>Hongerwinter</b>?", "De strenge winter van 1944–1945, toen er in bezet West-Nederland een groot tekort was aan voedsel en brandstof", ["De winter van 1940, toen de Duitsers binnenvielen", "De winter bij Stalingrad", "Een strenge winter in Duitsland na de oorlog"],
+    "Het noorden van Nederland was nog niet bevrijd.", "In de Hongerwinter (1944–1945) stierven vooral in West-Nederland naar schatting 20.000 mensen door kou en ondervoeding."],
+  ["Wanneer was heel Nederland bevrijd?", "5 mei 1945", ["6 juni 1944", "15 augustus 1945", "10 mei 1940"],
+    "Op die dag vieren we nog steeds Bevrijdingsdag.", "Op 5 mei 1945 gaven de Duitsers zich over en was heel Nederland bevrijd."],
+  ["Waarom bleef West-Nederland na september 1944 nog maanden bezet?", "Bij Arnhem lukte het niet de Rijn over te steken, en de geallieerden vonden Duitsland verslaan belangrijker", ["De geallieerden wilden West-Nederland niet bevrijden", "De Duitsers hadden Arnhem al verlaten", "Nederland vroeg om te wachten"],
+    "Twee redenen: een mislukte aanval, en een andere prioriteit.", "Bij Arnhem mislukte de oversteek van de Rijn. Daarna gingen de geallieerden eerst door naar Duitsland. Daardoor bleef het westen bezet: de Hongerwinter."]
+]);
+M("§3.4", "indie", "Nederlands-Indië", [
+  ["Wanneer was Nederlands-Indië bevrijd?", "15 augustus 1945", ["5 mei 1945", "6 juni 1944", "7 december 1941"],
+    "Na de atoombommen op Japan.", "Japan gaf de strijd op op 15 augustus 1945, kort na de twee Amerikaanse atoomaanvallen. Toen was ook Nederlands-Indië bevrijd."],
+  ["Wat gebeurde er met Europese burgers in Nederlands-Indië tijdens de Japanse bezetting?", "Ze werden opgesloten in interneringskampen", ["Ze mochten gewoon doorleven", "Ze werden naar Nederland gestuurd", "Ze gingen in het Japanse leger"],
+    "Een interneringskamp lijkt op een concentratiekamp.", "Europese burgers zaten in interneringskampen. Geallieerde krijgsgevangenen moesten als slaven werken."]
+]);
+M("§3.4", "begrip", "Begrippen §3.4", [
+  ["Welk begrip hoort bij: <i>samenwerking met de bezetter van een land</i>?", "Collaboratie", ["Verzet", "Bezetting", "Razzia"],
+    "Collaborer = samenwerken.", "Collaboratie = samenwerking met de bezetter van een land."],
+  ["Welk begrip hoort bij: <i>het actief tegenwerken van de bezetter</i>?", "Verzet", ["Collaboratie", "Uitsluiting", "Neutraliteit"],
+    "Je doet er echt iets tegen.", "Verzet = het actief tegenwerken van de bezetter."],
+  ["Wie was de leider van de NSB?", "Anton Mussert", ["Adolf Hitler", "Koningin Wilhelmina", "Anne Frank"],
+    "Hij richtte de NSB op in 1931.", "Anton Mussert richtte de NSB op in 1931 en werkte samen met de Duitse bezetter."],
+  ["Bij welk kenmerkend aspect hoort de Februaristaking?", "De Duitse bezetting en de Jodenvervolging", ["Het voeren van twee wereldoorlogen", "De economische crisis van 1929", "Het racistische karakter van het communisme"],
+    "Het was een protest tegen de Jodenvervolging in bezet Nederland.", "De Februaristaking hoort bij ‘de Duitse bezetting en de Jodenvervolging’."]
+]);
+T("§3.4", "jaartal", "Jaartallen §3.4", () => yearQuestion("§3.4"));
+T("§3.4", "tijdlijn", "Tijdlijn bezetting", () => timeline(["§3.4"]));
+T("§3.4", "stellingen", "Stellingen juist of onjuist", () => stellingen([
+  ["Na het bombardement op Rotterdam gaf Nederland zich over.", true, "op 15 mei 1940."],
+  ["Koningin Wilhelmina bleef tijdens de bezetting in Den Haag.", false, "zij vluchtte met de regering naar Londen."],
+  ["De meeste Nederlanders zaten in het verzet.", false, "maar een kleine groep zat in het verzet; de meesten pasten zich aan."],
+  ["De NSB werkte samen met de Duitse bezetter.", true, "dat heet collaboratie."],
+  ["De Februaristaking was een protest tegen de Jodenvervolging.", true, "na een razzia op Joden in Amsterdam, in 1941."],
+  ["In september 1944 werd heel Nederland bevrijd.", false, "toen werd alleen het zuiden bevrijd; heel Nederland was pas op 5 mei 1945 vrij."],
+  ["Tijdens de Hongerwinter was er vooral in West-Nederland een tekort aan voedsel en brandstof.", true, "naar schatting 20.000 mensen stierven."],
+  ["Nederlands-Indië werd tegelijk met Nederland bevrijd, op 5 mei 1945.", false, "Nederlands-Indië werd pas op 15 augustus 1945 bevrijd."],
+  ["Bijna nergens in West-Europa werd een groter deel van de Joden vermoord dan in Nederland.", true, "bijna 73% van de Joden in Nederland werd vermoord."]
+]));
+X("§3.4", "uitleg", "15 sec-uitleg: de bezetting", [
+  { q: "Leg uit dat Nederlanders op verschillende manieren reageerden op de bezetting.",
+    model: "De meeste Nederlanders <b>pasten zich aan</b>: ze gingen door met hun leven en hoopten op een snelle bevrijding. Een kleine groep <b>collaboreerde</b>, zoals de NSB, die samenwerkte met de Duitsers. Een andere kleine groep ging in het <b>verzet</b>, bijvoorbeeld door onderduikers te verbergen.",
+    keys: ["aanpassen (de meesten)", "collaboratie (bijv. de NSB)", "verzet (bijv. onderduikers verbergen, illegale kranten, Februaristaking)"] },
+  { q: "Noem twee gevolgen van de bezetting voor Nederland en zeg bij welk gebied ze horen.",
+    model: "Politiek-bestuurlijk: de democratie werd afgeschaft en er kwam Duits bestuur. Economisch: Nederlandse mannen moesten in Duitsland werken. (Ook goed: cultureel: censuur en radio's inleveren.)",
+    keys: ["politiek-bestuurlijk: democratie afgeschaft / Duits bestuur", "economisch: werken in Duitsland / producten naar Duitsland", "cultureel: censuur / radio's inleveren", "dagelijks leven: schaarste, bombardementen"] },
+  { q: "Leg uit waarom de Februaristaking belangrijk was.",
+    model: "De Februaristaking was belangrijk, <b>omdat</b> het het grootste openlijke protest tegen de Jodenvervolging in bezet Europa was. Na een razzia op Joden in Amsterdam legden arbeiders in 1941 twee dagen het werk neer. De Duitsers sloegen de staking keihard neer.",
+    keys: ["na een razzia op Joden (1941)", "arbeiders legden twee dagen het werk neer", "grootste openlijke protest tegen de Jodenvervolging in bezet Europa"] },
+  { q: "Leg uit waarom er in de winter van 1944–1945 een Hongerwinter was in West-Nederland.",
+    model: "Het zuiden was in 1944 bevrijd, maar bij Arnhem lukte het niet de Rijn over te steken. <b>Daardoor</b> bleef West-Nederland bezet. Er was een groot tekort aan voedsel en brandstof en het was een strenge winter. <b>Dus</b> stierven ongeveer 20.000 mensen.",
+    keys: ["bevrijding bij Arnhem mislukt", "West-Nederland bleef bezet", "tekort aan voedsel en brandstof, strenge winter", "ongeveer 20.000 doden"] }
+]);
+
 /* ---------- Spiekbriefjes: kaartjes per paragraaf, gekoppeld aan de onderwerpen van de vragen ----------
    Hoe beter Anne een onderwerp kent (vaker in één keer goed zonder spieken), hoe minder het kaartje laat zien. */
 const CARDS = [];
@@ -822,6 +1134,9 @@ C("§2.4", "verzadigd", "Verzadigde markt", "iedereen heeft het al (1 stofzuiger
 C("§2.4", "aandeel", "Aandeel", "stukje van een bedrijf; je krijgt een deel van de winst", "stukje van een …");
 C("§2.4", ["beurskrach", "jaartal"], "Beurskrach", "1929, Wall Street (New York): aandelen storten in → wereldwijde crisis", "1929, …: aandelen storten in → …");
 C("§2.4", "oorzaken", "Oorzaken crisis", "overproductie · weinig toezicht op banken · leef nu, betaal later", "overproductie · … · …");
+C("§2.4", "newdeal", "New Deal (1933)", "maatregelen van president Roosevelt om de crisis in de VS op te lossen", "maatregelen van president … om …");
+C("§2.4", "newdeal", "Protectionisme", "eigen economie beschermen tegen buitenland, bijv. hoge importbelasting", "eigen economie beschermen tegen …");
+C("§2.4", "newdeal", "Beurskrach / economische crisis", "plotselinge daling van aandelenkoersen / slechte economie met grote werkloosheid", "plotselinge daling van … / slechte economie met …");
 C("§2.4", "duitsland", "Crisis in Duitsland", "VS eisen leningen terug (nodig voor herstelbetalingen) → werkloosheid → nazi's groeien", "VS eisen … terug → werkloosheid → …");
 
 C("§3.1", "weimar", "Republiek van Weimar", "1918: keizer vlucht naar NL; regering krijgt de schuld van alles", "1918: keizer vlucht naar …; regering krijgt …");
@@ -838,12 +1153,15 @@ C("§3.1", ["macht", "tijdlijn"], "Hoe Hitler alle macht kreeg", "1933: Rijksdag
 C("§3.1", "totalitair", "Totalitaire staat", "staat bemoeit zich met alles: kritiek verboden, strafkampen, verklikken, propaganda", "staat bemoeit zich met …: kritiek …");
 C("§3.1", "totalitair", "Propaganda", "eenzijdige info via film, radio en krant om mensen te overtuigen", "eenzijdige info via …");
 C("§3.1", "jeugd", "Hitlerjugend / Rijkscultuurkamer", "nazi-jeugdbeweging / kunstenaars moesten lid zijn", "nazi-… / kunstenaars moesten …");
+C("§3.1", "begrip", "Concentratiekamp", "mensen zonder proces opsluiten, omdat ze volgens de regering niet in de samenleving horen", "mensen zonder … opsluiten");
+C("§3.1", "begrip", "Indoctrinatie / nationaalsocialisme", "ideeën systematisch opdringen / fascisme + racisme + antisemitisme", "ideeën systematisch … / fascisme + … + …");
 C("§3.1", "jaartal", "Jaartallen §3.1", "1918 Weimar · 1923 hyperinflatie en putsch · 1933 Hitler aan de macht", "1918 … · 1923 … · 1933 …");
 
 C("§3.2", "kampen", "Wie tegen wie?", "geallieerden: VS, Sovjet-Unie, Engeland · asmogendheden: Duitsland, Italië, Japan", "geallieerden: … · asmogendheden: …");
 C("§3.2", "opbouw", "Hitlers plan", "leger opbouwen, dienstplicht; alle Duitssprekenden in één rijk", "leger opbouwen; alle … in één rijk");
 C("§3.2", "rijk", "1936 en 1938", "1936 Rijnland · 1938 Anschluss (Oostenrijk) · 1938 München (Sudetenland)", "1936 … · 1938 … · 1938 …");
 C("§3.2", "munchen", "Conferentie van München", "DU, EN, FR, IT (Stalin niet!) → Hitler krijgt Sudetenland, niemand wil oorlog", "DU, EN, FR, IT → Hitler krijgt …");
+C("§3.2", "munchen", "Appeasementpolitiek", "verzoeningspolitiek: EN en FR geven steeds toe aan Hitler om oorlog te voorkomen", "verzoeningspolitiek: EN en FR geven steeds …");
 C("§3.2", "polen", "Begin WOII", "1 september 1939: inval in Polen → EN en FR verklaren de oorlog", "1 september 1939: … → …");
 C("§3.2", "nederland", "Nederland", "neutraal, toch binnengevallen in mei 1940", "neutraal, toch binnengevallen in …");
 C("§3.2", "barbarossa", "Operatie Barbarossa", "juni 1941: Duitsland valt Sovjet-Unie aan (graan, olie, tegen communisme)", "juni 1941: Duitsland valt … aan");
@@ -854,6 +1172,34 @@ C("§3.2", "dday", "D-day", "6 juni 1944: VS, GB en Canada landen in Normandië"
 C("§3.2", "begrip", "Bezetting / krijgsgevangene", "vreemd leger bestuurt een land / soldaat gevangen door de vijand", "vreemd leger … / soldaat gevangen door …");
 C("§3.2", "begrip", "Tweede Wereldoorlog", "1939–1945 · tijdvak 9: tijd van wereldoorlogen", "1939–… · tijdvak …");
 C("§3.2", ["jaartal", "tijdlijn"], "Tijdlijn §3.2", "1936 Rijnland · 1938 Anschluss, München · 1939 Polen · 1940 NL · 1941 Barbarossa, Pearl Harbor · 1943 Stalingrad · 1944 D-day · 1945 einde", "1936 … · 1938 … · 1939 … · 1940 … · 1941 … · 1943 … · 1944 … · 1945 …");
+
+C("§3.3", "europa", "Getto / pogrom", "afgesloten wijk waar Joden verplicht woonden / georganiseerde, gewelddadige aanval op Joden", "afgesloten wijk … / … aanval op Joden");
+C("§3.3", "europa", "Antisemitisme in Europa", "Joden als zondebok; 19e eeuw: nationalisme → ‘ander volk, niet trouw’", "Joden als …; 19e eeuw: nationalisme → …");
+C("§3.3", ["uitsluiting", "fasen"], "Uitsluiting (vanaf 1933)", "niet volwaardig laten meedoen: boycot 1933, Neurenberger rassenwetten 1935", "niet volwaardig laten meedoen: boycot …, … 1935");
+C("§3.3", "uitsluiting", "Neurenberger rassenwetten (1935)", "Joden geen volwaardige burgers; niet trouwen met niet-Joden (‘ras zuiver houden’)", "Joden geen …; niet trouwen met …");
+C("§3.3", ["vervolging", "fasen"], "Vervolging (vanaf 1938)", "opjagen en opsluiten: Rijkskristalnacht 9–10 nov. 1938, razzia's → concentratiekamp", "opjagen en opsluiten: … 1938, … → concentratiekamp");
+C("§3.3", "vervolging", "Razzia", "korte actie van politie/leger om alle leden van een groep op te pakken", "korte actie om … op te pakken");
+C("§3.3", ["holocaust", "fasen"], "Holocaust / Shoah", "moord op 6 miljoen Joden in WOII; Shoah = ‘ramp’ (Hebreeuws)", "moord op … Joden; Shoah = …");
+C("§3.3", "holocaust", "Vernietigingskamp", "bedoeld om zoveel mogelijk mensen te vermoorden: Auschwitz-Birkenau, Sobibór, Treblinka", "bedoeld om …: Auschwitz-Birkenau, …");
+C("§3.3", "holocaust", "Genocide", "volkenmoord (ook ± half miljoen Roma en Sinti vermoord)", "volken…");
+C("§3.3", "deportatie", "Wegvoeren", "oproep → doorgangskamp (Westerbork, Amersfoort, Vught) → trein → vernietigingskamp", "oproep → doorgangskamp (…) → trein → …");
+C("§3.3", "annefrank", "Anne Frank", "1929 Duitsland · onderduik juli 1942–aug. 1944 · Westerbork → Auschwitz → Bergen-Belsen", "1929 … · onderduik … · Westerbork → …");
+C("§3.3", ["jaartal", "tijdlijn"], "Tijdlijn §3.3", "1933 boycot · 1935 Neurenberger rassenwetten · 1938 Kristallnacht · 1942 vergassen", "1933 … · 1935 … · 1938 … · 1942 …");
+C("§3.3", "begrip", "Kenmerkend aspect", "de Duitse bezetting en de Jodenvervolging · racistisch en totalitair karakter nationaalsocialisme", "de Duitse bezetting en … · racistisch en …");
+
+C("§3.4", "inval", "Mei 1940", "10 mei inval · 14 mei bombardement Rotterdam · 15 mei overgave · regering + Wilhelmina naar Londen", "10 mei … · 14 mei … · 15 mei … · regering naar …");
+C("§3.4", "gevolgen", "Gevolgen bezetting", "bestuur: democratie weg · economie: werken in Duitsland · cultuur: censuur, radio's in · dagelijks: schaarste", "bestuur: … · economie: … · cultuur: … · dagelijks: …");
+C("§3.4", "joden-nl", "Joden in Nederland", "140.000 · 1940 ontslag · 1941 verboden · 1942 deportatie · 107.000 weg, 5.000 terug (73% vermoord)", "140.000 · 1940 … · 1941 … · 1942 … · …% vermoord");
+C("§3.4", ["reactie", "keuze"], "Reacties", "meesten: aanpassen · kleine groep: collaboratie (NSB) · kleine groep: verzet", "meesten: … · kleine groep: … · kleine groep: …");
+C("§3.4", "reactie", "Radio Oranje", "zender van de regering in Londen; stiekem luisteren", "zender van …");
+C("§3.4", ["nsb", "keuze"], "NSB / collaboratie", "1931 Anton Mussert; samenwerking met de bezetter", "1931 …; samenwerking met …");
+C("§3.4", ["verzet", "keuze"], "Verzet", "bezetter actief tegenwerken: onderduikers verbergen, illegale kranten, persoonsbewijzen vervalsen", "bezetter actief …: …");
+C("§3.4", "verzet", "Februaristaking (1941)", "na razzia op Joden 2 dagen staken; grootste openlijke protest in bezet Europa", "na … 2 dagen staken; grootste …");
+C("§3.4", "bevrijding", "Bevrijding", "sept.–okt. 1944 zuiden · Arnhem mislukt · Hongerwinter (± 20.000 doden) · 5 mei 1945 heel NL", "sept.–okt. 1944 … · Arnhem … · Hongerwinter · 5 mei 1945 …");
+C("§3.4", "indie", "Nederlands-Indië", "Japanse bezetting, interneringskampen; bevrijd 15 augustus 1945", "Japanse bezetting; bevrijd …");
+C("§3.4", "begrip", "Hongerwinter", "strenge winter 1944–1945: in bezet West-NL tekort aan voedsel en brandstof", "strenge winter …: tekort aan …");
+C("§3.4", ["jaartal", "tijdlijn"], "Tijdlijn §3.4", "1931 NSB · 1940 inval · 1941 Februaristaking · 1942 deportatie · 1944 zuiden vrij · 5 mei 1945 · 15 aug. 1945 Indië", "1931 … · 1940 … · 1941 … · 1942 … · 1944 … · 5 mei … · 15 aug. …");
+
 
 // Automatisch gat-versie: de tweede helft van de onderdelen wordt '…', tenzij er een eigen versie is.
 function blankOf(card) {
@@ -1118,9 +1464,9 @@ function rateModel(r) {
   finish(r === "ok" && current.peeked ? "hint" : r, pts);
   const fb = $("fb"), rate = fb.querySelector(".rate");
   if (rate) rate.outerHTML = `<p style="margin:10px 0 0"><b>${r === "ok" ? "Top, eerlijk beoordeeld! +" + won(pts) : r === "hint" ? "Goed bezig, de rest komt nog. +" + won(pts) : "Geeft niks: lees het voorbeeld nog eens rustig."}</b></p>`;
-  if (r === "ok") burst(70);
+  if (r === "ok" && current.ch !== "§3.3") burst(70);
 }
-const tipper = () => `<span class="tipper">${pick(["💡 Tip van Lucia", "💡 Tip van Jason"])}:</span>`;
+const tipper = () => `<span class="tipper">${current.ch === "§3.3" ? "💡 Tip" : pick(["💡 Tip van Lucia", "💡 Tip van Jason"])}:</span>`;
 
 function toggleHard() {
   const s = topicStat(current.tid);
@@ -1141,8 +1487,9 @@ function check(ok, btn) {
     if (btn) btn.classList.add("right");
     fb.className = "fb ok";
     if (current.order) document.querySelectorAll("#card [data-o]").forEach(b => b.classList.add("right"));
-    fb.innerHTML = `<strong>${pick(["Goed zo!", "Top!", "Helemaal goed!", "Lekker bezig!", "Slay! 💅"])}</strong> +${won(pts)}<br>${current.explain}`;
-    burst(tries === 0 ? 70 : 35);
+    const calm = current.ch === "§3.3";
+    fb.innerHTML = `<strong>${calm ? pick(["Klopt.", "Dat klopt.", "Goed."]) : pick(["Goed zo!", "Top!", "Helemaal goed!", "Lekker bezig!", "Slay! 💅"])}</strong> +${won(pts)}<br>${current.explain}`;
+    if (!calm) burst(tries === 0 ? 70 : 35);
   } else if (tries === 0) {
     tries++;
     if (btn) { btn.classList.add("wrong"); btn.disabled = true; }
@@ -1175,12 +1522,14 @@ function finish(result, pts) {
   $("next").hidden = false;
   refreshPeekBtn();
   if (!matchMedia("(hover: hover)").matches) $("next").scrollIntoView({ behavior: "smooth", block: "nearest" });
-  renderSteps(); renderTop(); checkUnlocks();
+  // §3.3 (Holocaust): geen stickers, confetti of feestjes direct na de vraag; die komen aan het eind van de ronde.
+  const calm = current.ch === "§3.3";
+  renderSteps(); renderTop(); if (!calm) checkUnlocks();
   const after = levelOf(state.points);
   if (after > before) {
     $("badge").classList.remove("pop"); void $("badge").offsetWidth; $("badge").classList.add("pop");
-    toast(`🎉 Level ${after}: ${levelName(after)}!`); burst(140);
-  } else if (result === "ok" && state.streak > 0 && state.streak % 3 === 0) {
+    if (!calm) { toast(`🎉 Level ${after}: ${levelName(after)}!`); burst(140); }
+  } else if (!calm && result === "ok" && state.streak > 0 && state.streak % 3 === 0) {
     toast(`🔥 ${state.streak} goed op rij!`);
   }
 }
