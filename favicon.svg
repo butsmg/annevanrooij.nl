@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#2b0a57"/>
+      <stop offset="0.5" stop-color="#b0186f"/>
+      <stop offset="1" stop-color="#ff8a3d"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#ffb23f"/>
+    </linearGradient>
+    <clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="url(#sky)"/>
+    <circle cx="40" cy="40" r="17" fill="url(#sun)"/>
+    <rect x="20" y="41" width="44" height="3" fill="#d2287a"/>
+    <rect x="20" y="47" width="44" height="3.5" fill="#d2287a"/>
+    <rect y="53" width="64" height="11" fill="#3a0f6e" opacity=".8"/>
+    <path d="M21 64 C21 52 19 40 25 27" stroke="#180626" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path fill="#180626" d="M25 27 C18 20 9 21 3 27 C11 24 18 25 25 29 Z M25 27 C22 17 15 13 8 14 C15 17 20 22 25 29 Z M25 27 C29 17 37 14 45 16 C37 18 30 22 25 29 Z M25 27 C33 23 42 24 48 31 C40 28 32 27 25 29 Z M25 27 C26 19 25 12 20 7 C26 13 27 20 25 29 Z"/>
+  </g>
+</svg>
